@@ -1,0 +1,26 @@
+version: '4.0'
+include:
+  - mosquitto.yml
+  - rabbitmq.yml
+  - networks.yml
+  - zookeeper.yml
+
+#services:
+#  thor:
+#    build: .
+#    image: thor-app
+#    container_name: thor-app
+#    depends_on:
+#      rabbitmq:
+#        condition: service_healthy
+#      mosquitto:
+#        condition: service_started
+#    ports:
+#      - "8080:8080"
+#    volumes:
+#      - ./config.yml:/app/config.yml:ro
+#    networks:
+#      - thor-net
+
+
+

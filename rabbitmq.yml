@@ -1,0 +1,17 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"    # AMQP
+      - "15672:15672"  # Web Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: thor_user
+      RABBITMQ_DEFAULT_PASS: thor_pass
+    networks:
+      - thor-net
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "check_port_connectivity" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5

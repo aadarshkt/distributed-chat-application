@@ -1,0 +1,3 @@
+networks:
+  thor-net:
+    driver: bridge

@@ -1,0 +1,70 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+  maxThreads: 512 # Increase the maximum number of worker threads
+  minThreads: 64
+
+logging:
+  level: INFO
+  loggers:
+    com.aadarsh: DEBUG
+  appenders:
+    - type: console
+      threshold: ALL
+      timeZone: UTC
+      logFormat: "%d [%thread] %-5level %logger{36} - %msg%n"
+
+# Default values used by the standard TemplateHealthCheck
+template: "Hello, %s!"
+defaultName: Stranger
+
+swagger:
+  enabled: true
+  swaggerVersion: 2.0
+  resourcePackage: com.aadarsh.resources
+  apiVersion: 1.0.0
+
+rmqConfiguration:
+  host: localhost
+  port: 5672
+  username: thor_user
+  password: thor_pass
+  virtualHost: /
+
+actorsConfig:
+  TXN:
+    exchange: txn-exchange
+    routingKey: txn-routing-key
+    queue: txn-queue
+    exchangeType: direct
+    durable: true
+    autoDelete: false
+    arguments: {}
+    concurrency: 5
+    preFetchCount: 5
+  TXN_REPLY:
+    exchange: txn-exchange
+    routingKey: txn-reply-routing-key
+    queue: txn-reply-queue
+    exchangeType: direct
+    durable: true
+    autoDelete: false
+    arguments: {}
+    concurrency: 200
+    preFetchCount: 500
+
+
+mqttConfig:
+  brokerUrl: tcp://localhost:1883
+  clientId: thor-mqtt-client-1
+  username: thor
+  password: thor
+
+zookeeperConfig:
+  connectString: localhost:2181
+  namespace: "mqtt-cluster"
+  sessionTimeoutMs: 5000
